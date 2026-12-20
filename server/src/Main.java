@@ -9,12 +9,20 @@ public class Main {
     private final static StorageHistory storageHistory = new StorageHistory();
     private final static JsonBuilder jsonBuilder = new JsonBuilder(storageHistory);
     private final static RequestValidator requestValidator = new RequestValidator();
-
+    
     public static void main(String[] args) {
 
         FCGIInterface fcgi = new FCGIInterface();
 
-        while (fcgi.FCGIaccept() >= 0) {
+        var log = System.err;
+
+        log.println("Server started");
+
+        int fcgiAcceptResult;
+
+        while ((fcgiAcceptResult = fcgi.FCGIaccept()) >= 0) {
+            log.println("FCGIaccept status code = " + fcgiAcceptResult);
+
             long startTime = System.nanoTime();
 
             try {
@@ -67,6 +75,9 @@ public class Main {
             }
 
         }
+
+        log.println("\nfcgi end status code = " + fcgiAcceptResult);
+        log.println("End");
 
     }
 
